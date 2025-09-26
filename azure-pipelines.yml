@@ -1,0 +1,16 @@
+trigger:
+  branches:
+    include:
+      - main    
+
+pool:
+  name: StaticwebPool
+
+steps:
+# Step 1 — Checkout code from GitHub
+- checkout: self
+
+# Step 2 — Copy files into website folder on Linux VM
+- script: |
+    cp -r $(Build.SourcesDirectory)/* /home/preeg/static-website/
+  displayName: 'Deploy static website files'
